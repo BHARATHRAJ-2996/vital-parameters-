@@ -1,0 +1,5 @@
+{
+  "name": "Copy of GuardianVitals",
+  "description": "A production-ready dashboard for monitoring and analyzing patient vitals using Next.js, Tailwind, Zustand, Recharts, and Google's Gemini API.",
+  "requestFramePermissions": []
+}

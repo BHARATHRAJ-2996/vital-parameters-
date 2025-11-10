@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GuardianVitals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* For Recharts Tooltip */
+        .recharts-tooltip-wrapper {
+            background-color: #1f2937 !important; /* bg-gray-800 */
+            border: 1px solid #4b5563 !important; /* border-gray-600 */
+            border-radius: 0.5rem !important;
+        }
+        .recharts-tooltip-label {
+            color: #f9fafb !important; /* text-gray-50 */
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-left-color: #6366f1; /* indigo-500 */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+    </style>
+    <!-- All libraries are now loaded via the importmap below -->
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'critical': '#ef4444',
+              'urgent': '#f97316',
+              'warning': '#f59e0b',
+              'info': '#3b82f6',
+              'green-band': '#22c55e',
+              'amber-band': '#f59e0b',
+              'red-band': '#ef4444',
+            }
+          }
+        }
+      }
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "dayjs": "https://aistudiocdn.com/dayjs@^1.11.19",
+    "zustand": "https://aistudiocdn.com/zustand@^5.0.8",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.5",
+    "recharts": "https://aistudiocdn.com/recharts@^2.12.7",
+    "html2canvas": "https://aistudiocdn.com/html2canvas@^1.4.1",
+    "zod": "https://aistudiocdn.com/zod@^4.1.12",
+    "jspdf": "https://aistudiocdn.com/jspdf@^3.0.3"
+  }
+}
+</script>
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <div id="root">
+        <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; color: #d1d5db;">
+            <div class="spinner"></div>
+            <p style="margin-top: 1rem;">Loading GuardianVitals...</p>
+        </div>
+    </div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
